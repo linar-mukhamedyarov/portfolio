@@ -2,10 +2,337 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="refresh" content="0; url=portfolio/">
-<title>Линар — портфолио</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Линар Мухамедьяров — сайты, боты и автоматизация | Челябинск</title>
+<meta name="description" content="Сайты, Telegram-боты и автоматизация для бизнеса за 2–3 дня. Фиксированная цена, предоплата 50%, сдача до 28 декабря.">
+<style>
+  :root{
+    --bg:#0a0f1e; --panel:#111a30; --panel2:#16203a; --text:#e9eef9;
+    --muted:#93a1bd; --line:#233150; --acc:#ff7a3d; --acc2:#5eead4;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text); line-height:1.55;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit; text-decoration:none}
+  .wrap{max-width:1100px; margin:0 auto; padding:0 20px}
+  .ribbon{
+    background:linear-gradient(90deg,#ff7a3d,#ffb03d); color:#1a0d04;
+    font-size:12.5px; font-weight:600; text-align:center; padding:7px 14px;
+  }
+  header{
+    position:sticky; top:0; z-index:20;
+    background:rgba(10,15,30,.82); backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex; align-items:center; justify-content:space-between; height:64px; gap:18px}
+  .logo{font-weight:800; font-size:18px; letter-spacing:.2px}
+  .logo span{color:var(--acc)}
+  nav.links{display:flex; gap:22px; font-size:14px; color:var(--muted)}
+  nav.links a:hover{color:var(--text)}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:12px 20px; border-radius:12px; font-weight:700; font-size:14.5px;
+    border:1px solid transparent; cursor:pointer; transition:.15s transform,.15s background;
+  }
+  .btn:hover{transform:translateY(-1px)}
+  .btn-acc{background:var(--acc); color:#1a0d04}
+  .btn-acc:hover{background:#ff8d5a}
+  .btn-ghost{border-color:var(--line); color:var(--text); background:rgba(255,255,255,.02)}
+  .btn-ghost:hover{border-color:#3a4c73}
+  .hero{
+    padding:84px 0 64px;
+    background:
+      radial-gradient(900px 420px at 15% -10%, rgba(255,122,61,.18), transparent 60%),
+      radial-gradient(700px 420px at 92% 0%, rgba(94,234,212,.11), transparent 55%);
+  }
+  .badge{
+    display:inline-flex; align-items:center; gap:8px;
+    border:1px solid rgba(94,234,212,.35); background:rgba(94,234,212,.08);
+    color:var(--acc2); font-size:13px; font-weight:600;
+    padding:7px 13px; border-radius:999px; margin-bottom:22px;
+  }
+  .dot{width:7px; height:7px; border-radius:50%; background:var(--acc2); box-shadow:0 0 0 4px rgba(94,234,212,.14)}
+  h1{margin:0 0 18px; font-size:clamp(30px,5vw,52px); line-height:1.12; letter-spacing:-.02em}
+  h1 em{font-style:normal; color:var(--acc)}
+  .lead{font-size:clamp(16px,2vw,19px); color:var(--muted); max-width:720px; margin:0 0 30px}
+  .hero-actions{display:flex; flex-wrap:wrap; gap:12px; margin-bottom:34px}
+  .stats{display:flex; flex-wrap:wrap; gap:28px; padding-top:26px; border-top:1px solid var(--line)}
+  .stat b{display:block; font-size:22px; line-height:1.2}
+  .stat small{color:var(--muted); font-size:13px}
+  section{padding:64px 0}
+  .sec-head{margin-bottom:30px}
+  .kicker{color:var(--acc); font-size:13px; font-weight:800; letter-spacing:.12em; text-transform:uppercase}
+  h2{margin:8px 0 8px; font-size:clamp(24px,3.4vw,36px); letter-spacing:-.01em}
+  .sec-head p{color:var(--muted); margin:0; max-width:640px}
+  .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+  .card{
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line); border-radius:var(--radius); padding:26px 22px;
+    display:flex; flex-direction:column;
+  }
+  .price{font-size:28px; font-weight:800; margin:6px 0 2px}
+  .price small{font-size:14px; font-weight:500; color:var(--muted)}
+  .card h3{margin:0 0 6px; font-size:18px}
+  .card .muted{color:var(--muted); font-size:14px; margin:0 0 16px}
+  ul.clean{list-style:none; padding:0; margin:0 0 20px; font-size:14.5px}
+  ul.clean li{padding-left:22px; position:relative; margin-bottom:9px; color:#cfd8ea}
+  ul.clean li::before{content:"✓"; position:absolute; left:0; top:0; color:var(--acc2); font-weight:800}
+  .card .btn{margin-top:auto; width:100%}
+  .tag{
+    display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.06em;
+    text-transform:uppercase; color:var(--acc); background:rgba(255,122,61,.1);
+    border:1px solid rgba(255,122,61,.25); border-radius:999px; padding:4px 10px; margin-bottom:14px;
+  }
+  .case{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; display:flex; flex-direction:column; transition:.18s border-color,.18s transform;
+  }
+  .case:hover{border-color:#3a4c73; transform:translateY(-2px)}
+  .case .cover{
+    height:150px; display:flex; align-items:center; justify-content:center;
+    font-size:42px; border-bottom:1px solid var(--line);
+  }
+  .cover.c1{background:linear-gradient(135deg,#2a1a0e,#43220f)}
+  .cover.c2{background:linear-gradient(135deg,#0f2a2a,#123c3a)}
+  .cover.c3{background:linear-gradient(135deg,#151a38,#232a56)}
+  .case .body{padding:20px; display:flex; flex-direction:column; flex:1}
+  .case h3{margin:0 0 6px; font-size:17px}
+  .case p{margin:0 0 14px; color:var(--muted); font-size:14px}
+  .case .result{font-size:13px; color:var(--acc2); margin-bottom:16px}
+  .case .link{margin-top:auto; font-weight:700; font-size:14px; color:var(--acc)}
+  .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:16px}
+  .step{padding:22px 18px; border:1px solid var(--line); border-radius:14px; background:rgba(255,255,255,.015)}
+  .step b{display:block; font-size:13px; color:var(--acc); margin-bottom:8px}
+  .step h4{margin:0 0 6px; font-size:15.5px}
+  .step p{margin:0; color:var(--muted); font-size:13.5px}
+  details{
+    border:1px solid var(--line); border-radius:12px; padding:16px 18px;
+    background:rgba(255,255,255,.015); margin-bottom:10px;
+  }
+  details summary{cursor:pointer; font-weight:600; font-size:15px; list-style:none}
+  details summary::-webkit-details-marker{display:none}
+  details summary::before{content:"+"; color:var(--acc); font-weight:800; margin-right:10px}
+  details[open] summary::before{content:"–"}
+  details p{color:var(--muted); font-size:14px; margin:12px 0 0}
+  .contact{
+    border:1px solid rgba(255,122,61,.35); border-radius:22px; padding:38px 30px;
+    background:
+      radial-gradient(600px 260px at 90% 0%, rgba(255,122,61,.16), transparent 60%),
+      linear-gradient(180deg,#141c33,#0f1629);
+    display:flex; flex-wrap:wrap; gap:24px; align-items:center; justify-content:space-between;
+  }
+  .contact h2{margin:0 0 8px}
+  .contact p{margin:0; color:var(--muted); max-width:520px}
+  footer{border-top:1px solid var(--line); padding:26px 0; color:var(--muted); font-size:13px}
+  .foot{display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between}
+  @media (max-width:900px){
+    .grid{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    nav.links{display:none}
+  }
+  @media (max-width:620px){
+    .grid{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .hero{padding:56px 0 44px}
+    .contact{padding:28px 22px}
+    .stats{gap:18px 26px}
+  }
+</style>
 </head>
-<body style="font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#0a0f1e;color:#e9eef9;padding:40px">
-  <p>Открываю портфолио… Если не открылось — <a style="color:#ff7a3d" href="portfolio/">нажмите сюда</a>.</p>
+<body>
+
+<div class="ribbon">Линар Мухамедьяров · сайты и боты для бизнеса · Челябинск</div>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">Линар<span>.</span>dev</div>
+    <nav class="links">
+      <a href="#offers">Услуги</a>
+      <a href="#cases">Демо</a>
+      <a href="#how">Как работаю</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+    <a class="btn btn-acc" href="https://t.me/Lin_Mukhamedyarov">Написать</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="badge"><span class="dot"></span>Свободно 2 слота до 31 декабря</div>
+    <h1>Сайты, Telegram-боты и автоматизация для бизнеса — <em>за 2–3 дня</em></h1>
+    <p class="lead">
+      Челябинск и удалённо. Фиксированная цена, предоплата 50%, сдача до 28 декабря.
+      Показываю демо до оплаты — чтобы вы видели, за что платите.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-acc" href="#cases">Посмотреть демо</a>
+      <a class="btn btn-ghost" href="https://t.me/Lin_Mukhamedyarov">Написать в Telegram</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>2–3 дня</b><small>срок на проект</small></div>
+      <div class="stat"><b>50%</b><small>предоплата, остальное после</small></div>
+      <div class="stat"><b>3 демо</b><small>можно потрогать сейчас</small></div>
+      <div class="stat"><b>6%</b><small>самозанятый, чек</small></div>
+    </div>
+  </div>
+</div>
+
+<section id="offers">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Услуги</div>
+      <h2>Три вещи, которые закрывают боль</h2>
+      <p>Без «индивидуальных решений за миллион». Понятный результат, понятная цена, понятный срок.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">Малый бизнес</span>
+        <h3>Сайт-визитка</h3>
+        <p class="muted">Клиент находит вас, видит цены и оставляет заявку.</p>
+        <div class="price">15 000 ₽ <small>за 3 дня</small></div>
+        <ul class="clean">
+          <li>Мобильная версия</li>
+          <li>Форма заявки в Telegram</li>
+          <li>Подключение к Яндекс.Картам</li>
+          <li>Тексты и структура — мои</li>
+        </ul>
+        <a class="btn btn-ghost" href="demos/shino/index.html">Открыть демо</a>
+      </div>
+      <div class="card">
+        <span class="tag">Автоматизация</span>
+        <h3>Telegram-бот</h3>
+        <p class="muted">Принимает заявки и записывает клиентов 24/7.</p>
+        <div class="price">12 000 ₽ <small>за 2 дня</small></div>
+        <ul class="clean">
+          <li>Запись на услугу</li>
+          <li>Уведомления вам в Telegram</li>
+          <li>Ответы на частые вопросы</li>
+          <li>Заявки сохраняются в таблицу</li>
+        </ul>
+        <a class="btn btn-ghost" href="demos/dental-chat/index.html">Открыть демо</a>
+      </div>
+      <div class="card">
+        <span class="tag">B2B</span>
+        <h3>Автоматизация и парсинг</h3>
+        <p class="muted">Убираю ручную работу из прайсов, отчётов и КП.</p>
+        <div class="price">от 7 000 ₽ <small>за 1–2 дня</small></div>
+        <ul class="clean">
+          <li>Сравнение цен с конкурентами</li>
+          <li>Автоотчёты в Excel</li>
+          <li>КП и счета в один клик</li>
+          <li>Обновление по расписанию</li>
+        </ul>
+        <a class="btn btn-ghost" href="demos/price-parser/index.html">Открыть демо</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cases" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Демо</div>
+      <h2>Потрогать руками</h2>
+      <p>Это не скриншоты. Открой и проверь: форма работает, бот отвечает, отчёт считается.</p>
+    </div>
+    <div class="grid">
+      <a class="case" href="demos/shino/index.html">
+        <div class="cover c1">🛞</div>
+        <div class="body">
+          <h3>Лендинг шиномонтажа</h3>
+          <p>Цены, услуги и форма записи. Заявка уходит в Telegram.</p>
+          <div class="result">Срок 3 дня · 15 000 ₽</div>
+          <span class="link">Открыть демо →</span>
+        </div>
+      </a>
+      <a class="case" href="demos/dental-chat/index.html">
+        <div class="cover c2">🦷</div>
+        <div class="body">
+          <h3>Бот записи в стоматологию</h3>
+          <p>Выбор услуги, времени и телефона — за 30 секунд, без звонка.</p>
+          <div class="result">Срок 2 дня · 12 000 ₽</div>
+          <span class="link">Открыть демо →</span>
+        </div>
+      </a>
+      <a class="case" href="demos/price-parser/index.html">
+        <div class="cover c3">📊</div>
+        <div class="body">
+          <h3>Сравнение прайсов конкурентов</h3>
+          <p>Три поставщика, одна таблица, подсветка лучшей цены.</p>
+          <div class="result">Срок 1–2 дня · от 7 000 ₽</div>
+          <span class="link">Открыть демо →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="how" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Процесс</div>
+      <h2>Как проходит работа</h2>
+    </div>
+    <div class="steps">
+      <div class="step"><b>01</b><h4>Разговор 10 минут</h4><p>Что нужно и какой результат считаем успехом.</p></div>
+      <div class="step"><b>02</b><h4>Фикс цены и срока</h4><p>Пишу в переписке: что входит, что нет, когда готово.</p></div>
+      <div class="step"><b>03</b><h4>Предоплата 50%</h4><p>Начинаю в тот же день. Показываю прогресс.</p></div>
+      <div class="step"><b>04</b><h4>Сдача и правки</h4><p>2 круга правок включены, остаток оплаты после показа.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">Вопросы</div>
+      <h2>Коротко о главном</h2>
+    </div>
+    <details open>
+      <summary>Успеем до Нового года?</summary>
+      <p>Да, если начнём до 20 декабря. Сдаю до 28-го, чтобы остался запас на правки. Сейчас свободно 2 слота.</p>
+    </details>
+    <details>
+      <summary>Почему предоплата 50%?</summary>
+      <p>Так работают обе стороны: вы фиксируете срок, я — время в графике. Остаток — после показа готового результата. Чек самозанятого предоставляю.</p>
+    </details>
+    <details>
+      <summary>А если не понравится?</summary>
+      <p>Показываю промежуточный результат до финала. Два круга правок включены. Если на этапе макета всё совсем не то — возвращаю предоплату.</p>
+    </details>
+    <details>
+      <summary>Работаете только в Челябинске?</summary>
+      <p>Локально — да, удобно встретиться. Удалённо — любой город, всё по переписке и видеозвонку.</p>
+    </details>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="contact">
+      <div>
+        <h2>Осталось 2 слота до 31 декабря</h2>
+        <p>Напишите, что нужно — за 10 минут скажу цену и срок. Даже если не сойдёмся, останется план.</p>
+      </div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap">
+        <a class="btn btn-acc" href="https://t.me/Lin_Mukhamedyarov">Telegram @Lin_Mukhamedyarov</a>
+        <a class="btn btn-ghost" href="tel:+79936535524">+7 993 653-55-24</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>© 2026 Линар Мухамедьяров · Челябинск</div>
+    <div>Самозанятый · предоплата 50% · сдача до 28.12</div>
+  </div>
+</footer>
+
 </body>
 </html>
