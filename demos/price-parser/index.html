@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сравнение прайсов конкурентов — демо-отчёт</title>
+<style>
+  :root{--ink:#101828; --muted:#667085; --line:#e4e7ec; --bg:#f8fafc; --panel:#fff; --green:#067647; --green-bg:#ecfdf3; --accent:#3538cd}
+  *{box-sizing:border-box}
+  body{margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.5}
+  a{color:inherit; text-decoration:none}
+  .ribbon{background:var(--ink); color:#fff; font-size:12px; text-align:center; padding:6px 12px}
+  .ribbon b{color:#a5b4fc}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 20px}
+  header{background:#fff; border-bottom:1px solid var(--line)}
+  .nav{height:64px; display:flex; align-items:center; justify-content:space-between; gap:16px}
+  .logo{font-weight:900; font-size:18px; letter-spacing:-.02em}
+  .logo span{color:var(--accent)}
+  .nav .meta{font-size:12.5px; color:var(--muted)}
+  main{padding:40px 0 64px}
+  .head{display:flex; justify-content:space-between; gap:20px; align-items:flex-end; flex-wrap:wrap; margin-bottom:24px}
+  h1{margin:0 0 6px; font-size:clamp(24px,3.4vw,34px); letter-spacing:-.02em}
+  .sub{color:var(--muted); margin:0; font-size:14.5px}
+  .pill{display:inline-flex; align-items:center; gap:7px; background:var(--green-bg); color:var(--green); border:1px solid #abefc6; padding:6px 12px; border-radius:999px; font-size:12.5px; font-weight:700}
+  .dot{width:7px; height:7px; border-radius:50%; background:var(--green)}
+  .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:22px}
+  .stat{background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px 20px}
+  .stat small{display:block; color:var(--muted); font-size:12.5px; margin-bottom:4px}
+  .stat b{font-size:24px; letter-spacing:-.02em}
+  .stat span{font-size:13px; color:var(--muted); font-weight:500}
+  .table-card{background:#fff; border:1px solid var(--line); border-radius:14px; overflow:hidden}
+  .table-head{padding:16px 20px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; gap:12px; align-items:center; flex-wrap:wrap}
+  .table-head b{font-size:15px}
+  .table-head small{color:var(--muted); font-size:12.5px}
+  .scroll{overflow-x:auto}
+  table{width:100%; border-collapse:collapse; min-width:760px}
+  th,td{padding:13px 16px; text-align:right; font-size:13.5px; border-bottom:1px solid var(--line); white-space:nowrap}
+  th{background:#fcfcfd; color:var(--muted); font-weight:700; font-size:12px; text-transform:uppercase; letter-spacing:.04em}
+  th:first-child,td:first-child{text-align:left; white-space:normal}
+  tbody tr:hover{background:#fcfcfd}
+  tbody tr:last-child td{border-bottom:0}
+  td.best{background:var(--green-bg); color:var(--green); font-weight:800}
+  td.best::after{content:" · лучшая"; font-size:11px; font-weight:600; color:var(--green)}
+  td.delta{color:var(--muted)}
+  .name{font-weight:600}
+  .name small{display:block; color:var(--muted); font-weight:400; font-size:11.5px; margin-top:2px}
+  .footnote{padding:14px 20px; background:#fcfcfd; color:var(--muted); font-size:12px; border-top:1px solid var(--line)}
+  .how{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:26px}
+  .how div{background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px 20px}
+  .how b{display:block; color:var(--accent); font-size:12px; letter-spacing:.08em; text-transform:uppercase; margin-bottom:6px}
+  .how h3{margin:0 0 4px; font-size:15px}
+  .how p{margin:0; color:var(--muted); font-size:13px}
+  .cta{margin-top:26px; background:var(--ink); color:#fff; border-radius:16px; padding:28px 26px; display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap}
+  .cta h2{margin:0 0 4px; font-size:22px}
+  .cta p{margin:0; color:#b9c0d0; font-size:13.5px}
+  .btn{display:inline-flex; padding:12px 20px; border-radius:10px; background:#fff; color:var(--ink); font-weight:800; font-size:14px}
+  .btn:hover{background:#e9ecff}
+  footer{padding:22px 0; color:var(--muted); font-size:12.5px}
+  @media(max-width:820px){.stats,.how{grid-template-columns:1fr}.stat b{font-size:21px}}
+</style>
+</head>
+<body>
+
+<div class="ribbon">ДЕМО-ОТЧЁТ · данные вымышленные · скрипт: <b>parser.py</b> · Линар · @Lin_Mukhamedyarov</div>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">Прайс<span>.</span>скан</div>
+    <div class="meta">Отчёт сформирован 08.12.2026 · 09:14</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="head">
+    <div>
+      <h1>Сравнение прайсов поставщиков</h1>
+      <p class="sub">Металлопрокат · обновление ежедневно в 09:00 · источник: 3 сайта</p>
+    </div>
+    <div class="pill"><span class="dot"></span>Найдено 5 позиций, где вы дороже</div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><small>Поставщиков в выборке</small><b>3</b> <span>· 5 позиций</span></div>
+    <div class="stat"><small>Экономия на партии 12 т</small><b>99 600 ₽</b> <span>· если брать у лучших</span></div>
+    <div class="stat"><small>Разница цен</small><b>4,3%</b> <span>· средняя по позициям</span></div>
+  </div>
+
+  <div class="table-card">
+    <div class="table-head">
+      <b>Цены за тонну, ₽</b>
+      <small>Лучшая цена по каждой позиции подсвечена</small>
+    </div>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Позиция</th>
+            <th>МеталлСервис</th>
+            <th>УралСталь</th>
+            <th>ТД Металл</th>
+            <th>Выгода, ₽/т</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="name">Труба профильная 40×20×2<small>ГОСТ 8645-68</small></td>
+            <td>78 500</td>
+            <td class="best">76 900</td>
+            <td>79 200</td>
+            <td class="delta">2 300</td>
+          </tr>
+          <tr>
+            <td class="name">Лист горячекатаный 2 мм<small>ГОСТ 19903-2015</small></td>
+            <td>62 300</td>
+            <td class="best">61 100</td>
+            <td>63 000</td>
+            <td class="delta">1 900</td>
+          </tr>
+          <tr>
+            <td class="name">Уголок 50×50×5<small>ГОСТ 8509-93</small></td>
+            <td>58 900</td>
+            <td>59 400</td>
+            <td class="best">58 200</td>
+            <td class="delta">1 200</td>
+          </tr>
+          <tr>
+            <td class="name">Швеллер 10<small>ГОСТ 8240-97</small></td>
+            <td>66 800</td>
+            <td class="best">65 900</td>
+            <td>67 500</td>
+            <td class="delta">1 600</td>
+          </tr>
+          <tr>
+            <td class="name">Арматура 12 мм<small>А500С</small></td>
+            <td>54 700</td>
+            <td class="best">53 800</td>
+            <td>55 100</td>
+            <td class="delta">1 300</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="footnote">
+      Выгода считается как разница между лучшей и самой высокой ценой по позиции. Итог — на партию 12 тонн.
+      В реальном отчёте: ссылка на карточку товара, наличие, срок поставки и история изменения цен.
+    </div>
+  </div>
+
+  <div class="how">
+    <div>
+      <b>01</b>
+      <h3>Собираем</h3>
+      <p>Скрипт обходит сайты поставщиков и забирает актуальные цены.</p>
+    </div>
+    <div>
+      <b>02</b>
+      <h3>Сравниваем</h3>
+      <p>Сводим в одну таблицу, считаем разницу и находим лучшие предложения.</p>
+    </div>
+    <div>
+      <b>03</b>
+      <h3>Присылаем</h3>
+      <p>Отчёт в Excel и уведомление в Telegram, если конкурент снизил цену.</p>
+    </div>
+  </div>
+
+  <div class="cta">
+    <div>
+      <h2>Такой отчёт под ваши позиции — от 7 000 ₽</h2>
+      <p>Настройка за 1–2 дня. Первый отчёт покажу бесплатно на вашем примере.</p>
+    </div>
+    <a class="btn" href="https://t.me/Lin_Mukhamedyarov">Написать @Lin_Mukhamedyarov</a>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">Демо · данные вымышленные · Линар, Челябинск · +7 993 653-55-24</div>
+</footer>
+
+</body>
+</html>

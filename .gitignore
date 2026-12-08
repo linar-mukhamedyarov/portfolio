@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Локальные данные и секреты
+leads.csv
+report.csv
+.env
+
+# ОС
+Thumbs.db
+.DS_Store

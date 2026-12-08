@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бот записи — стоматология «Улыбка» (демо)</title>
+<style>
+  :root{--teal:#0f8f7e; --teal-dark:#0b6b5e; --bg:#eef7f5; --panel:#fff; --text:#12201e; --muted:#5e7570; --line:#d6e8e4}
+  *{box-sizing:border-box}
+  body{margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.5}
+  a{color:inherit; text-decoration:none}
+  .ribbon{background:#12201e; color:#fff; font-size:12px; text-align:center; padding:6px 12px}
+  .ribbon b{color:#5eead4}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 20px}
+  header{background:#fff; border-bottom:1px solid var(--line)}
+  .nav{height:64px; display:flex; align-items:center; justify-content:space-between; gap:16px}
+  .logo{font-weight:900; font-size:19px; letter-spacing:-.02em}
+  .logo span{color:var(--teal)}
+  .nav small{color:var(--muted); font-size:12.5px}
+  main{padding:48px 0 64px}
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:start}
+  .kicker{font-size:12.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--teal); margin-bottom:12px}
+  h1{margin:0 0 14px; font-size:clamp(28px,3.6vw,40px); line-height:1.1; letter-spacing:-.02em}
+  .lead{color:var(--muted); font-size:16.5px; margin:0 0 26px; max-width:480px}
+  ul.checks{list-style:none; padding:0; margin:0 0 26px}
+  ul.checks li{position:relative; padding-left:26px; margin-bottom:11px; font-size:14.5px}
+  ul.checks li::before{content:"✓"; position:absolute; left:0; color:var(--teal); font-weight:900}
+  .offer{background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px; display:flex; gap:16px; align-items:center; flex-wrap:wrap}
+  .offer .price{font-size:24px; font-weight:900; white-space:nowrap}
+  .offer p{margin:0; color:var(--muted); font-size:13px}
+  .btn{display:inline-flex; align-items:center; justify-content:center; padding:12px 20px; border-radius:10px; font-weight:800; font-size:14.5px; background:var(--teal); color:#fff; border:0; cursor:pointer}
+  .btn:hover{background:var(--teal-dark)}
+  .btn-sm{padding:9px 16px; font-size:13.5px}
+  /* phone */
+  .phone{background:#0d1b19; border-radius:34px; padding:12px; max-width:400px; margin:0 auto; box-shadow:0 24px 60px rgba(10,40,35,.25)}
+  .screen{background:#e6f0ee; border-radius:24px; overflow:hidden; display:flex; flex-direction:column; height:600px}
+  .chat-head{background:var(--teal); color:#fff; padding:13px 16px; display:flex; align-items:center; gap:10px; flex-shrink:0}
+  .avatar{width:36px; height:36px; border-radius:50%; background:rgba(255,255,255,.2); display:flex; align-items:center; justify-content:center; font-size:18px}
+  .chat-head b{display:block; font-size:14.5px; line-height:1.2}
+  .chat-head small{font-size:11.5px; opacity:.85}
+  .chat{flex:1; overflow-y:auto; padding:16px 12px 8px; display:flex; flex-direction:column; gap:8px}
+  .msg{max-width:82%; padding:9px 12px; border-radius:14px; font-size:13.5px; line-height:1.4; word-wrap:break-word; animation:pop .18s ease-out}
+  @keyframes pop{from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none}}
+  .bot{background:#fff; border-bottom-left-radius:4px; align-self:flex-start; box-shadow:0 1px 1px rgba(0,0,0,.05)}
+  .user{background:#d3f2ea; border-bottom-right-radius:4px; align-self:flex-end}
+  .typing{display:flex; gap:4px; align-items:center; padding:12px 14px}
+  .typing i{width:6px; height:6px; border-radius:50%; background:#9bb8b2; animation:bounce 1s infinite}
+  .typing i:nth-child(2){animation-delay:.15s}
+  .typing i:nth-child(3){animation-delay:.3s}
+  @keyframes bounce{0%,60%,100%{transform:none; opacity:.5} 30%{transform:translateY(-4px); opacity:1}}
+  .quick{display:flex; flex-wrap:wrap; gap:6px; padding:8px 12px 4px; background:#e6f0ee}
+  .quick button{background:#fff; border:1px solid #b9dcd5; color:var(--teal-dark); border-radius:999px; padding:8px 12px; font-size:12.5px; font-weight:600; cursor:pointer; font-family:inherit}
+  .quick button:hover{background:#f2fbf8}
+  .input-row{display:flex; gap:8px; padding:8px 12px 12px; background:#e6f0ee; flex-shrink:0}
+  .input-row input{flex:1; border:1px solid #b9dcd5; border-radius:999px; padding:10px 14px; font-size:13.5px; font-family:inherit; outline:none; background:#fff}
+  .input-row input:disabled{opacity:.55}
+  .input-row button{width:40px; height:40px; border-radius:50%; border:0; background:var(--teal); color:#fff; font-size:16px; cursor:pointer; flex-shrink:0}
+  .input-row button:disabled{opacity:.4; cursor:default}
+  .hint{text-align:center; color:var(--muted); font-size:11.5px; margin-top:12px}
+  .note-box{background:#fff; border:1px solid var(--line); border-left:4px solid var(--teal); border-radius:10px; padding:14px 16px; margin-top:22px; font-size:13.5px; color:var(--muted)}
+  @media(max-width:860px){.grid{grid-template-columns:1fr; gap:32px}.phone{max-width:380px}}
+</style>
+</head>
+<body>
+
+<div class="ribbon">ДЕМО · реальный бот на aiogram — код в <b>bot.py</b> · Линар · @Lin_Mukhamedyarov</div>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">Улыбка<span>.</span>бот</div>
+    <small>Онлайн-запись в стоматологию</small>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+    <div>
+      <div class="kicker">Демо-сценарий</div>
+      <h1>Пациент записывается сам — за 30 секунд</h1>
+      <p class="lead">Без звонка, без «подождите на линии» и без потерянных заявок. Администратор получает уведомление в Telegram.</p>
+      <ul class="checks">
+        <li>Выбор услуги и удобного времени</li>
+        <li>Сбор телефона с проверкой формата</li>
+        <li>Заявка сохраняется в таблицу</li>
+        <li>Работает 24/7, не уходит в отпуск</li>
+      </ul>
+      <div class="offer">
+        <div>
+          <div class="price">12 000 ₽</div>
+          <p>Настройка под ваш бизнес · 2 дня</p>
+        </div>
+        <a class="btn" href="https://t.me/Lin_Mukhamedyarov">Заказать бота</a>
+      </div>
+      <div class="note-box">
+        Сейчас открыт <b>демо-сценарий</b>: данные никуда не сохраняются. В реальном боте заявки падают в чат администратора и в CSV-файл.
+      </div>
+    </div>
+
+    <div>
+      <div class="phone">
+        <div class="screen">
+          <div class="chat-head">
+            <div class="avatar">🦷</div>
+            <div>
+              <b>Стоматология «Улыбка»</b>
+              <small>бот · онлайн</small>
+            </div>
+          </div>
+          <div class="chat" id="chat"></div>
+          <div class="quick" id="quick"></div>
+          <div class="input-row">
+            <input id="input" placeholder="Введите телефон" disabled>
+            <button id="send" disabled>➤</button>
+          </div>
+        </div>
+      </div>
+      <div class="hint">Нажимайте кнопки — это интерактивное демо</div>
+    </div>
+  </div>
+</main>
+
+<script>
+  const chat = document.getElementById('chat');
+  const quick = document.getElementById('quick');
+  const input = document.getElementById('input');
+  const send = document.getElementById('send');
+
+  const state = { step: 'start', service: '', slot: '' };
+
+  function scrollBottom(){ chat.scrollTop = chat.scrollHeight; }
+
+  function addMsg(text, who = 'bot'){
+    const el = document.createElement('div');
+    el.className = 'msg ' + who;
+    el.textContent = text;
+    chat.appendChild(el);
+    scrollBottom();
+  }
+
+  function showTyping(){
+    const el = document.createElement('div');
+    el.className = 'msg bot typing';
+    el.innerHTML = '<i></i><i></i><i></i>';
+    chat.appendChild(el);
+    scrollBottom();
+    return el;
+  }
+
+  function botSay(text, delay = 550){
+    const t = showTyping();
+    setTimeout(() => { t.remove(); addMsg(text, 'bot'); }, delay);
+  }
+
+  function setQuick(options){
+    quick.innerHTML = '';
+    options.forEach(o => {
+      const b = document.createElement('button');
+      b.textContent = o.label;
+      b.onclick = () => o.onClick();
+      quick.appendChild(b);
+    });
+  }
+
+  function userSay(text){ addMsg(text, 'user'); }
+
+  // сценарий
+  function startFlow(){
+    state.step = 'service'; state.service = ''; state.slot = '';
+    quick.innerHTML = '';
+    input.disabled = true; send.disabled = true; input.value = '';
+    botSay('Здравствуйте! Это бот стоматологии «Улыбка». Запишу на приём за 30 секунд. Что вас беспокоит?', 350);
+    setTimeout(() => setQuick([
+      {label:'Острая боль', onClick:() => pickService('Острая боль')},
+      {label:'Проф. чистка', onClick:() => pickService('Проф. чистка')},
+      {label:'Консультация', onClick:() => pickService('Консультация')},
+      {label:'Имплантация', onClick:() => pickService('Имплантация')}
+    ]), 500);
+  }
+
+  function pickService(name){
+    if(state.step !== 'service') return;
+    state.service = name;
+    state.step = 'slot';
+    quick.innerHTML = '';
+    userSay(name);
+    botSay('Понял: ' + name + '. Когда удобно прийти?');
+    setTimeout(() => setQuick([
+      {label:'Сегодня 18:00', onClick:() => pickSlot('сегодня в 18:00')},
+      {label:'Завтра 10:00', onClick:() => pickSlot('завтра в 10:00')},
+      {label:'Завтра 15:00', onClick:() => pickSlot('завтра в 15:00')},
+      {label:'Другое время', onClick:() => pickSlot('другое время (администратор подберёт)')}
+    ]), 600);
+  }
+
+  function pickSlot(slot){
+    if(state.step !== 'slot') return;
+    state.slot = slot;
+    state.step = 'phone';
+    quick.innerHTML = '';
+    userSay(slot);
+    botSay('Отлично, ' + slot + '. Оставьте номер телефона — администратор подтвердит запись.');
+    setTimeout(() => { input.disabled = false; send.disabled = false; input.focus(); }, 700);
+  }
+
+  function sendPhone(){
+    if(state.step !== 'phone') return;
+    const digits = input.value.replace(/\D/g, '');
+    if(digits.length < 11){
+      input.style.borderColor = '#d9534f';
+      input.placeholder = 'Нужен номер из 11 цифр';
+      input.value = '';
+      return;
+    }
+    input.style.borderColor = '#b9dcd5';
+    const val = input.value.trim();
+    userSay(val);
+    input.value = ''; input.disabled = true; send.disabled = true;
+    state.step = 'done';
+    botSay('Готово! Записал вас: ' + state.service + ', ' + state.slot + '.\n\nАдрес: Челябинск, Металлургический район. Если планы изменятся — напишите за 2 часа.\n\nЭто демо: реальная запись не создана.', 650);
+    setTimeout(() => setQuick([
+      {label:'Записаться ещё раз', onClick:() => { chat.innerHTML = ''; startFlow(); }},
+      {label:'Сделать такого бота', onClick:() => window.open('https://t.me/Lin_Mukhamedyarov','_blank')}
+    ]), 900);
+  }
+
+  send.onclick = sendPhone;
+  input.addEventListener('keydown', e => { if(e.key === 'Enter') sendPhone(); });
+  input.addEventListener('input', () => { input.style.borderColor = '#b9dcd5'; });
+
+  startFlow();
+</script>
+</body>
+</html>
