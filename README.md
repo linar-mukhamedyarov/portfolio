@@ -13,6 +13,7 @@ demos/price-parser/index.html — демо отчёта «парсер прай�
 demos/price-parser/parser.py  — рабочий парсер HTML-прайсов + сравнение цен
 demos/price-parser/data/      — 3 тестовых прайса поставщиков
 marketing/ads.md            — 10 объявлений для Avito + скрипты касаний
+marketing/avito/            — обложка и скриншоты для объявления (PNG)
 marketing/outreach.csv      — таблица на 30 контактов (студии + локальный бизнес)
 ```
 
